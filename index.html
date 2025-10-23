@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self Made G.O.A.T</title>
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+    }
+
+    .logo {
+      color: #ff0000;
+      font-size: 1.6rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-transform: uppercase;
+      animation: glow 2s infinite alternate;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links .active {
+      color: #ff0000;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* VIDEO BACKGROUND with 3 videos side by side */
+    .video-background {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      display: flex;
+    }
+
+    .video-background video {
+      width: 33.33%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.4);
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom right, rgba(0,0,0,0.8), rgba(255,0,0,0.25));
+      z-index: 1;
+    }
+
+    /* HERO IMAGE */
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 2;
+      animation: zoomInOut 15s ease-in-out infinite alternate;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5);
+    }
+
+    /* HERO TEXT CONTENT */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      animation: floatUp 1.5s ease;
+      max-width: 900px;
+      padding: 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #ff0000;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #ddd;
+    }
+
+    .cta-btn {
+      background: #ff0000;
+      color: #fff;
+      padding: 0.8rem 1.6rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .cta-btn:hover {
+      background: #fff;
+      color: #ff0000;
+      transform: scale(1.05);
+    }
+
+    /* SERVICES */
+    .services-section {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .services-header {
+      margin-bottom: 3rem;
+    }
+
+    .services-header h1 {
+      font-size: 2.5rem;
+      color: #ff0000;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      animation: glow 2s infinite alternate;
+    }
+
+    .services-header p {
+      color: #ccc;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: #111;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      padding: 2rem;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+    }
+
+    /* RICH MAN'S CLUB SECTION */
+    .rich-club-section {
+      background: #111;
+      color: #ff0000;
+      padding: 5rem 2rem;
+      text-align: center;
+      border-top: 3px solid #ff0000;
+      border-bottom: 3px solid #ff0000;
+      animation: pulseRed 3s ease-in-out infinite;
+    }
+
+    .rich-club-section h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    .rich-club-section p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: #000;
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .contact-section h1 {
+      color: #ff0000;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-section p {
+      color: #bbb;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .insta-btn {
+      font-size: 1.1rem;
+      background: linear-gradient(45deg, #ff0000, #ff4d4d);
+      border: none;
+      border-radius: 5px;
+      padding: 1rem 2rem;
+      color: white;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    }
+
+    .insta-btn:hover {
+      background: #fff;
+      color: #ff0000;
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+    }
+
+    .whatsapp-contacts {
+      margin-top: 2rem;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+    .whatsapp-contacts p {
+      margin: 0.5rem 0;
+    }
+    .whatsapp-contacts a {
+      color: #ff0000;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .whatsapp-contacts a:hover {
+      color: #ff6666;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #000;
+      color: #888;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      border-top: 1px solid #ff0000;
+    }
+
+    /* ANIMATIONS */
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000;
+      }
+      to {
+        text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+      }
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes zoomInOut {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes pulseRed {
+      0%, 100% {
+        box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+      }
+      50% {
+        box-shadow: 0 0 30px #ff4d4d, 0 0 40px #ff4d4d;
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .navbar {
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .cta-btn {
+        font-size: 0.9rem;
+      }
+
+      .rich-club-section h1 {
+        font-size: 2rem;
+      }
+
+      .video-background {
+        flex-direction: column;
+      }
+
+      .video-background video {
+        width: 100%;
+        height: 33vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#home" class="logo">Self Made G.O.A.T</a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#rich-club">Rich Man's Club</a></li>
+      <li><a href="#contact">DM Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="hero">
+    <div class="video-background">
+      <video autoplay muted loop playsinline>
+        <source src="1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <video autoplay muted loop playsinline>
+        <source src="1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <video autoplay muted loop playsinline>
+        <source src="3.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+
+    <div class="hero-image">
+      <img src="2.jpg" alt="Self Made G.O.A.T Background" />
+    </div>
+
+    <div class="hero-content">
+      <h1>Welcome to <span>Self Made G.O.A.T</span></h1>
+      <p>Redefine success. Build. Automate. Dominate.</p>
+      <a href="#services" class="cta-btn">Discover Our Services</a>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="services-section">
+    <div class="services-header">
+      <h1>What We Offer</h1>
+      <p>Empowering entrepreneurs, traders, and coders to reach G.O.A.T status — with tools and mentorship built for success.</p>
+    </div>
+
+    <div class="services">
+      <div class="service-card">
+        <h2>👨‍🏫 Get a Mentor</h2>
+        <p>Learn directly from experts who will guide your journey and help you master your craft.</p>
+      </div>
+
+      <div class="service-card">
+        <h2>🤖 Buy a Bot</h2>
+        <p>Automate your trading and business with high-performance AI bots that work while you sleep.</p>
+      </div>
+
+      <div class="service-card">
+        <h2>💻 Get a Coder</h2>
+        <p>Hire skilled coders who can bring your ideas to life — from bots to websites and beyond.</p>
+      </div>
+
+      <div class="service-card">
+        <h2>📈 Signals & Strategies</h2>
+        <p>Access professional trading signals and strategies to make smarter, data-driven moves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RICH MAN'S CLUB SECTION -->
+  <section id="rich-club" class="rich-club-section">
+    <h1>Rich Man's Club</h1>
+    <p>
+      Exclusive access for the elite. Join the Rich Man's Club and connect with ambitious entrepreneurs and developers who are shaping the future of automation and wealth creation.
+    </p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact-section">
+    <h1>DM Me Only</h1>
+    <p>For inquiries and collaborations, reach out on Instagram:</p>
+    <a
+      href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=zorbetp"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="insta-btn"
+      >Instagram DM</a
+    >
+
+    <div class="whatsapp-contacts">
+      <p><strong>WhatsApp Contacts:</strong></p>
+      <p>MQL Developer: <a href="https://wa.me/27634218016" target="_blank" rel="noopener noreferrer">063 421 8016</a></p>
+      <p>Web Developer: <a href="https://wa.me/27814040612" target="_blank" rel="noopener noreferrer">081 404 0612</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    &copy; 2025 Self Made G.O.A.T | All Rights Reserved.
+  </footer>
+</body>
+</html>
